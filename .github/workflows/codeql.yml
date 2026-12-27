@@ -1,0 +1,21 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    types: [ opened, synchronize, reopened ]
+  schedule:
+    - cron: '52 6 * * 4'  # At 06:52 on Thursdays
+  workflow_dispatch:
+
+jobs:
+  codeql:
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: kiwiproject/github-workflows/.github/workflows/codeql-java-kotlin.yml@c7e429d4df8f7989d588795d640e0df5344726f4 # v1.1.0
+    with:
+      category: '/language:java-kotlin'
