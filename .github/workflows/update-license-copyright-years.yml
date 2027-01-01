@@ -21,4 +21,6 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           path: LICENSE.txt
+          # Only update our own line, not other copyright holders' lines
+          transform: '(?<from>\d{4})(-\d{4})?(?=\s+Elucidation\s+Project)'
           labels: documentation
